@@ -1,10 +1,17 @@
 import type { Asset } from '../types'
 
-export type AssetSortKey = 'name' | 'plPct'
+export type AssetSortKey = 'name' | 'ticker' | 'plPct'
 export type AssetSortDir = 'asc' | 'desc'
 
 export function compareAssetsByName(a: Asset, b: Asset): number {
   return (a.name || '').localeCompare(b.name || '', 'es', { sensitivity: 'base' })
+}
+
+export function compareAssetsByTicker(a: Asset, b: Asset): number {
+  const tickerA = (a.symbol || '').trim()
+  const tickerB = (b.symbol || '').trim()
+  const byTicker = tickerA.localeCompare(tickerB, 'es', { sensitivity: 'base' })
+  return byTicker !== 0 ? byTicker : compareAssetsByName(a, b)
 }
 
 export function nextAssetSort(
@@ -31,7 +38,11 @@ export function sortAssets(
       const pctB = plPctById[b.id] ?? 0
       const diff = pctA - pctB
       if (diff !== 0) return diff * sign
+      return compareAssetsByName(a, b)
     }
-    return compareAssetsByName(a, b) * (key === 'name' ? sign : 1)
+    if (key === 'ticker') {
+      return compareAssetsByTicker(a, b) * sign
+    }
+    return compareAssetsByName(a, b) * sign
   })
 }

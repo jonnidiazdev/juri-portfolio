@@ -172,6 +172,62 @@ describe('compareSnapshots', () => {
     // (440 - 4*100 = 40) no debe usarse como impacto.
     expect(quantityDownEvent?.impactARS).toBeCloseTo(-440, 5)
   })
+
+  it('attributes market gain only to remaining quantity on partial sale with price move', () => {
+    const prev = makeSnapshot('1', '2026-07-01T12:00:00.000Z', [
+      makeHolding({
+        assetId: 1,
+        name: 'GGAL',
+        symbol: 'GGAL',
+        amount: 10,
+        purchasePrice: 100,
+        marketPrice: 100,
+        currentValueARS: 1000,
+        investedARS: 1000,
+        profitARS: 0,
+      }),
+    ], 1000)
+    const curr = makeSnapshot('2', '2026-07-15T12:00:00.000Z', [
+      makeHolding({
+        assetId: 1,
+        name: 'GGAL',
+        symbol: 'GGAL',
+        amount: 6,
+        purchasePrice: 100,
+        marketPrice: 120,
+        currentValueARS: 720,
+        investedARS: 600,
+        profitARS: 120,
+      }),
+    ], 720)
+
+    const result = compareSnapshots(prev, curr)
+    // Solo las 6 unidades que quedaron: 6 × (120 − 100) = 120, no 10 × 20 = 200
+    expect(result.summary.marketGainARS).toBeCloseTo(120, 5)
+    expect(result.events.some((event) => event.kind === 'quantityDown')).toBe(true)
+  })
+
+  it('does not add market gain when a position is fully closed', () => {
+    const prev = makeSnapshot('1', '2026-07-01T12:00:00.000Z', [
+      makeHolding({
+        assetId: 1,
+        name: 'GGAL',
+        symbol: 'GGAL',
+        amount: 10,
+        purchasePrice: 100,
+        marketPrice: 110,
+        currentValueARS: 1100,
+        investedARS: 1000,
+        profitARS: 100,
+      }),
+    ], 1100)
+    const curr = makeSnapshot('2', '2026-07-15T12:00:00.000Z', [], 0)
+
+    const result = compareSnapshots(prev, curr)
+    expect(result.events.some((event) => event.kind === 'closed')).toBe(true)
+    expect(result.summary.marketGainARS).toBeCloseTo(0, 5)
+    expect(result.summary.realizedGainARS).toBeCloseTo(100, 5)
+  })
 })
 
 describe('compareSnapshots - efectivo', () => {

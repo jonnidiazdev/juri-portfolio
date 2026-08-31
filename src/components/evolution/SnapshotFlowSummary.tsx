@@ -71,6 +71,11 @@ export default function SnapshotFlowSummary({ summary, currency }: SnapshotFlowS
           formatted={formatCurrency(realizedGain, currency)}
         />
       </div>
+      <p className="text-subtle text-xs mt-3">
+        Por mercado y por flujos explican la variación total. Realizado es P/L vs precio de compra en
+        ventas del período; no se suma a la variación total. En la tabla, el impacto de Venta es el valor
+        que sale de la posición, no la ganancia.
+      </p>
     </div>
   )
 }

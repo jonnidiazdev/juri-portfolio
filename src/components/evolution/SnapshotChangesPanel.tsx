@@ -104,7 +104,8 @@ export default function SnapshotChangesPanel({ snapshots, currency }: SnapshotCh
 
           <p className="text-subtle text-xs mb-3">
             Cambios inferidos entre snapshots. Los movimientos pueden ser aproximados si hubo ediciones
-            manuales o varias operaciones entre fechas.
+            manuales o varias operaciones entre fechas. Una venta figura como salida de capital; la
+            ganancia o pérdida vs tu precio de compra aparece en Realizado (aprox.).
           </p>
 
           <SnapshotChangesTable

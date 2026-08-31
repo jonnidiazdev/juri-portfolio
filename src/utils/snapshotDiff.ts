@@ -266,11 +266,12 @@ export function compareSnapshots(prev: PortfolioSnapshot, curr: PortfolioSnapsho
         marketGainUSD += valueDeltaUSD
       }
     } else {
-      const marketPartARS = prevHolding.amount * priceDelta * (prevHolding.currency === 'USD' ? prev.exchangeRate : 1)
+      const qtyForMarket = qtyDelta > 0 ? prevHolding.amount : currHolding.amount
+      const marketPartARS = qtyForMarket * priceDelta * (prevHolding.currency === 'USD' ? prev.exchangeRate : 1)
       const marketPartUSD =
         prevHolding.currency === 'USD'
-          ? prevHolding.amount * priceDelta
-          : (prevHolding.amount * priceDelta) / (curr.exchangeRate || 1)
+          ? qtyForMarket * priceDelta
+          : (qtyForMarket * priceDelta) / (curr.exchangeRate || 1)
       marketGainARS += marketPartARS
       marketGainUSD += marketPartUSD
     }

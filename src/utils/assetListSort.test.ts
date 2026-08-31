@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { ASSET_TYPES } from '../config/constants'
 import type { Asset } from '../types'
-import { compareAssetsByName, nextAssetSort, sortAssets } from './assetListSort'
+import { compareAssetsByName, compareAssetsByTicker, nextAssetSort, sortAssets } from './assetListSort'
 
 function asset(partial: Partial<Asset> & Pick<Asset, 'id' | 'name'>): Asset {
   return {
@@ -23,6 +23,10 @@ describe('compareAssetsByName', () => {
 describe('nextAssetSort', () => {
   it('activates name A–Z when switching to name', () => {
     expect(nextAssetSort('plPct', 'desc', 'name')).toEqual({ key: 'name', dir: 'asc' })
+  })
+
+  it('activates ticker A–Z when switching to ticker', () => {
+    expect(nextAssetSort('plPct', 'desc', 'ticker')).toEqual({ key: 'ticker', dir: 'asc' })
   })
 
   it('activates % ganancia high-to-low when switching to plPct', () => {
@@ -60,5 +64,24 @@ describe('sortAssets', () => {
     const unknown = asset({ id: 9, name: 'Nulo' })
     const ordered = sortAssets([unknown, beta], 'plPct', 'desc', { 3: -5 })
     expect(ordered.map(a => a.name)).toEqual(['Nulo', 'Beta'])
+  })
+
+  it('sorts by ticker and breaks ties by name', () => {
+    const ypfd = asset({ id: 1, name: 'YPF', symbol: 'YPFD' })
+    const btc = asset({ id: 2, name: 'Bitcoin', symbol: 'btc' })
+    const aapl = asset({ id: 3, name: 'Apple', symbol: 'AAPL' })
+    const efectivo = asset({ id: 4, name: 'Caja', type: ASSET_TYPES.EFECTIVO })
+    const tickers = [ypfd, efectivo, btc, aapl]
+
+    expect(sortAssets(tickers, 'ticker', 'asc', {}).map(a => a.name)).toEqual(['Caja', 'Apple', 'Bitcoin', 'YPF'])
+    expect(sortAssets(tickers, 'ticker', 'desc', {}).map(a => a.name)).toEqual(['YPF', 'Bitcoin', 'Apple', 'Caja'])
+  })
+})
+
+describe('compareAssetsByTicker', () => {
+  it('ignores case when comparing symbols', () => {
+    const a = asset({ id: 1, name: 'Bitcoin', symbol: 'btc' })
+    const b = asset({ id: 2, name: 'Apple', symbol: 'AAPL' })
+    expect(compareAssetsByTicker(a, b)).toBeGreaterThan(0)
   })
 })

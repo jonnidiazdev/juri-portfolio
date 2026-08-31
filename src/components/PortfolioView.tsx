@@ -296,7 +296,7 @@ export default function PortfolioView() {
         <div
           role="toolbar"
           aria-label="Orden de la lista"
-          className="flex items-center justify-end gap-1.5 px-3 sm:px-4 py-2 border-b border-border/60"
+          className="flex items-center justify-end gap-1.5 flex-wrap px-3 sm:px-4 py-2 border-b border-border/60"
         >
           <SortCriterionButton
             label="Nombre"
@@ -304,6 +304,16 @@ export default function PortfolioView() {
             dir={sortDir}
             onClick={() => {
               const next = nextAssetSort(sortKey, sortDir, 'name')
+              setSortKey(next.key)
+              setSortDir(next.dir)
+            }}
+          />
+          <SortCriterionButton
+            label="Ticker"
+            active={sortKey === 'ticker'}
+            dir={sortDir}
+            onClick={() => {
+              const next = nextAssetSort(sortKey, sortDir, 'ticker')
               setSortKey(next.key)
               setSortDir(next.dir)
             }}
