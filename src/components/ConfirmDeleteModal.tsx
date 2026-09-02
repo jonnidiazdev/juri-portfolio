@@ -45,7 +45,7 @@ export default function ConfirmDeleteModal({ isOpen, asset, onConfirm, onCancel 
           <button
             type="button"
             onClick={onConfirm}
-            className="flex-1 px-4 py-3 rounded-lg font-semibold bg-loss text-ink hover:bg-loss/85 transition-colors"
+            className="flex-1 px-4 py-3 rounded-lg font-semibold bg-loss text-ink hover:bg-loss/85 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste"
           >
             Eliminar
           </button>

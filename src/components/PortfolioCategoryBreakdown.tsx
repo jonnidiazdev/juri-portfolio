@@ -56,6 +56,7 @@ export default function PortfolioCategoryBreakdown({
         </div>
       </div>
       <div className="grid">
+
         <div
           className={`col-start-1 row-start-1 transition-opacity duration-150 ease-out ${
             view === 'list' ? 'opacity-100' : 'opacity-0 pointer-events-none'
@@ -69,6 +70,7 @@ export default function PortfolioCategoryBreakdown({
             exchangeRate={exchangeRate}
           />
         </div>
+
         <div
           className={`col-start-1 row-start-1 transition-opacity duration-150 ease-out ${
             view === 'pie' ? 'opacity-100' : 'opacity-0 pointer-events-none'

@@ -88,7 +88,7 @@ export default function PortfolioEvolutionPage() {
   if (isCloudSyncing || isLoading) {
     return (
       <div className="text-center py-16">
-        <LoadingSpinner text={isCloudSyncing ? 'Cargando portfolio desde la nube...' : 'Cargando historial...'} />
+        <LoadingSpinner text={isCloudSyncing ? 'Cargando portfolio desde la nube…' : 'Cargando historial…'} />
       </div>
     )
   }
@@ -113,6 +113,15 @@ export default function PortfolioEvolutionPage() {
               type="button"
               onClick={handleSaveSnapshot}
               disabled={!canSave}
+              title={
+                canSave
+                  ? 'Guardar un registro del patrimonio actual'
+                  : assets.length === 0
+                    ? 'Agregá activos para guardar un snapshot'
+                    : quotesLoading
+                      ? 'Esperando cotizaciones actuales'
+                      : 'No se puede guardar ahora'
+              }
               className="btn-primary px-4 sm:px-6 py-3 flex items-center gap-2 justify-center shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSaving ? (
@@ -185,7 +194,7 @@ export default function PortfolioEvolutionPage() {
                 key={option}
                 type="button"
                 onClick={() => updatePrefs({ currency: option })}
-                className={`px-3 py-1.5 text-xs font-mono-data rounded-full border transition-colors ${
+            className={`min-h-8 px-3 py-1.5 text-xs font-mono-data rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste ${
                   prefs.currency === option
                     ? 'bg-celeste/15 text-celeste border-celeste/30'
                     : 'text-muted border-border hover:text-paper'

@@ -30,7 +30,7 @@ export default function EvolutionPageTabs({ activeTab, onTabChange }: EvolutionP
           type="button"
           onClick={() => onTabChange(tab.id)}
           aria-pressed={activeTab === tab.id}
-          className={`relative z-10 px-4 py-2 text-sm font-mono-data rounded-full border transition-colors ${
+          className={`relative z-10 min-h-8 px-4 py-2 text-sm font-mono-data rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste ${
             activeTab === tab.id ? 'text-celeste border-transparent' : 'text-muted border-border hover:text-paper'
           }`}
         >

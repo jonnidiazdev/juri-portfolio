@@ -10,6 +10,9 @@ interface CurrencySelectorProps {
   className?: string
 }
 
+const FOCUS =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste'
+
 export default function CurrencySelector({
   dolarData,
   currencyPreference,
@@ -24,8 +27,13 @@ export default function CurrencySelector({
     <div className={`flex flex-wrap items-center gap-2 sm:gap-3 text-sm ${className}`}>
       <span className="text-subtle whitespace-nowrap text-xs">Conversión:</span>
 
-      <div ref={containerRef} className="relative flex items-center gap-1 flex-wrap">
-        {rect && <div className="sliding-indicator rounded bg-celeste" style={{ width: rect.width, height: rect.height, transform: `translate(${rect.left}px, ${rect.top}px)` }} />}
+      <div ref={containerRef} className="relative flex items-center gap-1 flex-wrap" role="group" aria-label="Tipo de dólar">
+        {rect && (
+          <div
+            className="sliding-indicator rounded-lg bg-celeste/15 border border-celeste/30"
+            style={{ width: rect.width, height: rect.height, transform: `translate(${rect.left}px, ${rect.top}px)` }}
+          />
+        )}
         {CURRENCY_OPTIONS.map((option) => {
           const rate = dolarData?.[option.apiKey]
           const isSelected = currencyPreference === option.id
@@ -35,15 +43,17 @@ export default function CurrencySelector({
             <button
               key={option.id}
               ref={setItemRef(option.id)}
+              type="button"
               onClick={() => onCurrencyChange(option.id)}
               disabled={!isAvailable}
+              aria-pressed={isSelected}
               className={`
-                relative z-10 px-2.5 py-1 rounded text-xs font-mono-data font-medium transition-colors
+                relative z-10 min-h-8 px-2.5 py-1 rounded-lg text-xs font-mono-data font-medium transition-colors border ${FOCUS}
                 ${isSelected
-                  ? 'text-ink'
+                  ? 'text-celeste border-transparent'
                   : isAvailable
-                    ? 'bg-surface-raised text-muted hover:text-paper border border-border'
-                    : 'bg-ink text-subtle cursor-not-allowed border border-border opacity-50'
+                    ? 'text-muted border-border hover:text-paper'
+                    : 'text-subtle cursor-not-allowed border-border opacity-50'
                 }
               `}
               title={isAvailable ? `$${rate.venta?.toFixed(2)}` : 'No disponible'}

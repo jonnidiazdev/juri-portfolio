@@ -77,7 +77,7 @@ export default function AssetEvolutionPanel({ snapshots, currency }: AssetEvolut
           <select
             value={selectedKey}
             onChange={(event) => setSelectedKey(event.target.value)}
-            className="px-3 py-2 rounded-md border border-border bg-surface text-paper text-sm"
+            className="field-input py-2 text-sm"
           >
             {assets.map((asset) => {
               const key = `${asset.type}:${String(asset.symbol ?? asset.name).toLowerCase()}`
@@ -95,7 +95,7 @@ export default function AssetEvolutionPanel({ snapshots, currency }: AssetEvolut
           <button
             type="button"
             onClick={() => setMetric('current')}
-            className={`px-3 py-2 text-xs font-mono-data rounded-md border transition-colors ${
+            className={`min-h-8 px-3 py-2 text-xs font-mono-data rounded-lg border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste ${
               metric === 'current'
                 ? 'bg-celeste/15 text-celeste border-celeste/30'
                 : 'text-muted border-border hover:text-paper'
@@ -106,7 +106,7 @@ export default function AssetEvolutionPanel({ snapshots, currency }: AssetEvolut
           <button
             type="button"
             onClick={() => setMetric('profit')}
-            className={`px-3 py-2 text-xs font-mono-data rounded-md border transition-colors ${
+            className={`min-h-8 px-3 py-2 text-xs font-mono-data rounded-lg border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste ${
               metric === 'profit'
                 ? 'bg-celeste/15 text-celeste border-celeste/30'
                 : 'text-muted border-border hover:text-paper'

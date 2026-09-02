@@ -69,7 +69,7 @@ export default function SnapshotChangesPanel({ snapshots, currency }: SnapshotCh
                 setCurrIndex(Math.min(nextPrev + 1, enrichedSnapshots.length - 1))
               }
             }}
-            className="px-3 py-2 rounded-md border border-border bg-surface text-paper text-sm"
+            className="field-input py-2 text-sm"
           >
             {enrichedSnapshots.slice(0, -1).map((snapshot, index) => (
               <option key={snapshot.id} value={index}>
@@ -84,7 +84,7 @@ export default function SnapshotChangesPanel({ snapshots, currency }: SnapshotCh
           <select
             value={safeCurrIndex}
             onChange={(event) => setCurrIndex(Number(event.target.value))}
-            className="px-3 py-2 rounded-md border border-border bg-surface text-paper text-sm"
+            className="field-input py-2 text-sm"
           >
             {enrichedSnapshots.slice(safePrevIndex + 1).map((snapshot, offset) => {
               const index = safePrevIndex + 1 + offset

@@ -41,18 +41,16 @@ function SortCriterionButton({
   dir: AssetSortDir
   onClick: () => void
 }) {
-  const ariaSort = active ? (dir === 'asc' ? 'ascending' : 'descending') : 'none'
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      aria-sort={ariaSort}
       aria-label={active ? `${label}, ${dir === 'asc' ? 'ascendente' : 'descendente'}` : label}
-      className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono-data rounded-md border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste ${
+      className={`inline-flex items-center gap-1 min-h-8 px-2.5 py-1 text-xs font-mono-data rounded-lg border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste ${
         active
           ? 'bg-celeste/15 text-celeste border-celeste/30'
-          : 'text-muted border-border hover:text-paper'
+          : 'text-muted border-border hover:text-paper hover:border-border-light'
       }`}
     >
       {label}
@@ -148,14 +146,15 @@ export default function PortfolioView() {
   if (assets.length === 0) {
     return (
       <div className="text-center py-16 animate-fade-in">
+        <p className="text-celeste text-xs font-mono-data uppercase tracking-widest mb-3">Observatorio financiero</p>
         <div className="w-16 h-16 mx-auto mb-6 rounded-full border border-border flex items-center justify-center">
-          <svg className="w-8 h-8 text-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-8 h-8 text-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
           </svg>
         </div>
-        <h3 className="font-chalk text-2xl text-muted mb-2">Portfolio vacío</h3>
-        <p className="text-subtle mb-6">Agregá tu primer activo para empezar a seguir tus inversiones</p>
-        <button onClick={onAddAsset} className="btn-primary px-6 py-3 inline-flex items-center gap-2">
+        <h2 className="font-chalk text-2xl text-paper mb-2">Todavía no hay activos</h2>
+        <p className="text-muted mb-6 max-w-md mx-auto">Agregá tu primer activo para ver el patrimonio de hoy en pesos y dólares.</p>
+        <button type="button" onClick={onAddAsset} className="btn-primary px-6 py-3 inline-flex items-center gap-2">
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
@@ -194,7 +193,7 @@ export default function PortfolioView() {
                 ≈ {formatCurrency(multiCurrencyData.totalsUSD.profit, 'USD')} · {formatPercentage(multiCurrencyData.totalsARS.profitPercent)}
               </p>
             </div>
-            <Link to="/evolucion" className="btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5">
+            <Link to="/evolucion" className="btn-ghost min-h-8 px-3 py-1.5 text-xs inline-flex items-center gap-1.5">
               Ver evolución histórica
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -239,7 +238,7 @@ export default function PortfolioView() {
               type="button"
               onClick={() => setCategoryFilter('all')}
               aria-pressed={categoryFilter === 'all'}
-              className={`relative z-10 px-3 py-1.5 text-xs font-mono-data rounded-full border transition-colors ${
+              className={`relative z-10 min-h-8 px-3 py-1.5 text-xs font-mono-data rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste ${
                 categoryFilter === 'all'
                   ? 'text-celeste border-transparent'
                   : 'text-muted border-border hover:text-paper'
@@ -257,7 +256,7 @@ export default function PortfolioView() {
                   type="button"
                   onClick={() => setCategoryFilter(id)}
                   aria-pressed={active}
-                  className={`relative z-10 px-3 py-1.5 text-xs font-mono-data rounded-full border transition-colors inline-flex items-center gap-1.5 ${
+                  className={`relative z-10 min-h-8 px-3 py-1.5 text-xs font-mono-data rounded-full border transition-colors inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste ${
                     active ? 'border-transparent text-paper' : 'text-muted border-border hover:text-paper'
                   }`}
                 >
@@ -284,7 +283,7 @@ export default function PortfolioView() {
                   <span className="font-medium"> · {formatPercentage(selectedCategoryStats.profitPercent)}</span>
                 </p>
                 {selectedCategoryProfitUsd !== null && (
-                  <p className="text-[11px]">≈ {formatCurrency(selectedCategoryProfitUsd, 'USD')}</p>
+                  <p className="text-xs">≈ {formatCurrency(selectedCategoryProfitUsd, 'USD')}</p>
                 )}
               </div>
             </div>

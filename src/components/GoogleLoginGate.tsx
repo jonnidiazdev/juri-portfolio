@@ -83,6 +83,7 @@ export default function GoogleLoginGate({ children }: GoogleLoginGateProps) {
             Copiá esta URL y abrila en Chrome, Safari o Firefox para iniciar sesión sin problemas.
           </p>
           <button
+            type="button"
             onClick={handleCopyUrl}
             className="btn-primary w-full px-4 py-3 flex items-center justify-center gap-2"
           >
@@ -121,13 +122,15 @@ export default function GoogleLoginGate({ children }: GoogleLoginGateProps) {
       <div className="relative min-h-screen flex items-center justify-center px-4">
         <PizarraBackground />
         <div className="max-w-md w-full card p-8">
-          <p className="text-celeste text-xs font-mono-data uppercase tracking-widest mb-3">Portfolio personal</p>
+          <p className="text-celeste text-xs font-mono-data uppercase tracking-widest mb-3">Observatorio financiero</p>
           <h1 className="font-chalk text-3xl mb-2 text-paper">El Juri-Portfolio</h1>
            <p className="text-muted mb-8">Iniciá sesión con Google para acceder a tu portfolio desde cualquier dispositivo.</p>
  
            <button
+             type="button"
              onClick={handleGoogleLogin}
              disabled={isSigningIn}
+             aria-busy={isSigningIn}
              className="btn-primary w-full px-4 py-3 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
            >
              <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">

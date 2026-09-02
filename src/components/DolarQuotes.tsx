@@ -11,12 +11,15 @@ interface DolarQuotesProps {
 }
 
 const MAIN_QUOTES = [
-  { key: 'blue', label: 'Blue', color: 'text-celeste' },
-  { key: 'oficial', label: 'Oficial', color: 'text-peso' },
-  { key: 'cripto', label: 'Cripto', color: 'text-amber-400' },
-  { key: 'bolsa', label: 'MEP', color: 'text-violet-400' },
-  { key: 'contadoconliqui', label: 'CCL', color: 'text-sky-300' },
+  { key: 'blue', label: 'Blue', accent: 'text-celeste' },
+  { key: 'oficial', label: 'Oficial', accent: 'text-peso' },
+  { key: 'cripto', label: 'Cripto', accent: 'text-paper' },
+  { key: 'bolsa', label: 'MEP', accent: 'text-paper' },
+  { key: 'contadoconliqui', label: 'CCL', accent: 'text-paper' },
 ] as const
+
+const FOCUS =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-celeste'
 
 export default function DolarQuotes({ dolares, isLoading, fetchedAt }: DolarQuotesProps) {
   const [showDetails, setShowDetails] = useState(false)
@@ -47,26 +50,25 @@ export default function DolarQuotes({ dolares, isLoading, fetchedAt }: DolarQuot
 
   const timeAgo = fetchedAt ? getTimeAgo(fetchedAt) : ''
 
-  const tickerItems = MAIN_QUOTES.flatMap(({ key, label, color }) => {
+  const tickerItems = MAIN_QUOTES.flatMap(({ key, label, accent }) => {
     const dolar = dolares[key]
     if (!dolar?.venta) return []
-    return [{ key, label, color, venta: dolar.venta }]
+    return [{ key, label, accent, venta: dolar.venta }]
   })
 
   return (
     <div className="space-y-2">
-      {/* Ticker tape */}
-      <div className="card overflow-hidden">
+      <div className="overflow-hidden rounded-lg border border-celeste/15">
         <div className="flex items-stretch">
           <div className="shrink-0 bg-celeste/10 border-r border-border px-3 py-2 flex items-center">
-            <span className="text-[10px] font-mono-data uppercase tracking-widest text-celeste">USD</span>
+            <span className="text-xs font-mono-data uppercase tracking-widest text-celeste">USD</span>
           </div>
           <div className="ticker-viewport flex-1 overflow-hidden py-2">
             <div className="flex animate-ticker whitespace-nowrap">
-              {[...tickerItems, ...tickerItems].map(({ key, label, color, venta }, i) => (
+              {[...tickerItems, ...tickerItems].map(({ key, label, accent, venta }, i) => (
                 <span key={`${key}-${i}`} className="inline-flex items-center gap-1.5 px-4 text-sm">
                   <span className="text-subtle text-xs">{label}</span>
-                  <span className={`font-mono-data font-semibold ${color}`}>
+                  <span className={`font-mono-data font-semibold ${accent}`}>
                     ${venta.toFixed(0)}
                   </span>
                   <span className="text-border-light mx-1">·</span>
@@ -76,13 +78,15 @@ export default function DolarQuotes({ dolares, isLoading, fetchedAt }: DolarQuot
           </div>
           <div className="shrink-0 border-l border-border px-3 py-2 flex items-center gap-2">
             {timeAgo && (
-              <span className="text-[10px] text-subtle hidden sm:inline font-mono-data">
+              <span className="text-xs text-subtle hidden sm:inline font-mono-data">
                 {timeAgo}
               </span>
             )}
             <button
+              type="button"
               onClick={() => setShowDetails(!showDetails)}
-              className="text-xs text-muted hover:text-celeste transition-colors flex items-center gap-1"
+              aria-expanded={showDetails}
+              className={`text-xs text-muted hover:text-celeste transition-colors flex items-center gap-1 min-h-8 ${FOCUS}`}
             >
               {showDetails ? 'Ocultar' : 'Detalle'}
               <svg
@@ -90,6 +94,7 @@ export default function DolarQuotes({ dolares, isLoading, fetchedAt }: DolarQuot
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
@@ -100,7 +105,7 @@ export default function DolarQuotes({ dolares, isLoading, fetchedAt }: DolarQuot
 
       <div className={`collapse-region ${showDetails ? 'is-expanded' : ''}`}>
         <div
-          className="collapse-region-inner card p-4"
+          className="collapse-region-inner pt-3"
           aria-hidden={!showDetails}
           inert={!showDetails || undefined}
         >
@@ -108,12 +113,9 @@ export default function DolarQuotes({ dolares, isLoading, fetchedAt }: DolarQuot
             {Object.entries(dolares).map(([key, dolar]) => {
               if (!dolar || typeof dolar !== 'object') return null
 
-              const quote = MAIN_QUOTES.find(q => q.key === key)
-              const color = quote?.color || 'text-muted'
-
               return (
-                <div key={key} className="card-raised p-3">
-                  <h4 className={`text-sm font-semibold mb-2 ${color}`}>
+                <div key={key} className="rounded-lg border border-border/80 px-3 py-3">
+                  <h4 className="text-sm font-semibold mb-2 text-paper">
                     {DOLAR_DESCRIPTIONS[key] || getShortName(key)}
                   </h4>
                   <div className="grid grid-cols-2 gap-2 text-xs">
