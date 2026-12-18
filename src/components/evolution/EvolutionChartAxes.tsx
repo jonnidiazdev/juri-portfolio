@@ -39,6 +39,8 @@ export default function EvolutionChartAxes({
         tick={{ fill: 'var(--color-subtle)', fontSize: 11, fontFamily: 'var(--font-mono)' }}
         axisLine={{ stroke: 'var(--color-border)' }}
         tickLine={false}
+        interval="preserveStartEnd"
+        minTickGap={32}
       />
       <YAxis
         scale={useLog ? 'log' : 'linear'}

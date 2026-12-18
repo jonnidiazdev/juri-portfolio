@@ -247,6 +247,32 @@ export function buildSnapshotHoldings(
   })
 }
 
+function getLocalDayKey(capturedAt: string): string | null {
+  const date = new Date(capturedAt)
+  if (Number.isNaN(date.getTime())) return null
+  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
+}
+
+/**
+ * Si hay más de un snapshot en el mismo día (hora local), conserva solo el más reciente.
+ * No modifica los datos guardados: es un filtro de visualización. Mantiene el orden cronológico.
+ */
+export function keepLatestSnapshotPerDay(snapshots: PortfolioSnapshot[]): PortfolioSnapshot[] {
+  const latestByDay = new Map<string, PortfolioSnapshot>()
+
+  for (const snapshot of snapshots) {
+    const key = getLocalDayKey(snapshot.capturedAt) ?? `invalid:${snapshot.id}`
+    const current = latestByDay.get(key)
+    if (!current || new Date(snapshot.capturedAt).getTime() >= new Date(current.capturedAt).getTime()) {
+      latestByDay.set(key, snapshot)
+    }
+  }
+
+  return [...latestByDay.values()].sort(
+    (a, b) => new Date(a.capturedAt).getTime() - new Date(b.capturedAt).getTime()
+  )
+}
+
 export function formatSnapshotDateTime(capturedAt: string): string {
   return new Date(capturedAt).toLocaleString('es-AR', {
     day: '2-digit',

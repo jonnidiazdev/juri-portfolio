@@ -46,7 +46,7 @@ export default function EvolutionLineView({
         name="Total"
         stroke="#6badc9"
         strokeWidth={2}
-        dot={{ fill: '#6badc9', r: 3 }}
+        dot={data.length > 60 ? false : { fill: '#6badc9', r: 3 }}
         activeDot={{ r: 5 }}
         isAnimationActive={false}
       />

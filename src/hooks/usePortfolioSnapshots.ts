@@ -1,5 +1,7 @@
+import { useMemo } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getPortfolioSnapshots, savePortfolioSnapshot } from '../services/portfolioSnapshots'
+import { keepLatestSnapshotPerDay } from '../utils/portfolioSnapshot'
 import type { PortfolioSnapshot, PortfolioSnapshotPayload } from '../types'
 
 export function usePortfolioSnapshots(ownerId: string | null | undefined) {
@@ -18,8 +20,13 @@ export function usePortfolioSnapshots(ownerId: string | null | undefined) {
     },
   })
 
+  const snapshots = useMemo(
+    () => keepLatestSnapshotPerDay((query.data ?? []) as PortfolioSnapshot[]),
+    [query.data]
+  )
+
   return {
-    snapshots: (query.data ?? []) as PortfolioSnapshot[],
+    snapshots,
     isLoading: query.isLoading,
     error: query.error,
     saveSnapshot: saveMutation.mutateAsync,

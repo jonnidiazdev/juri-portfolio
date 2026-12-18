@@ -2,6 +2,9 @@ import { getFirestoreClient, isFirebaseConfigured } from '../config/firebase'
 import type { PortfolioSnapshot, PortfolioSnapshotPayload } from '../types'
 import { normalizeSnapshot } from '../utils/portfolioSnapshot'
 
+/** Máximo de snapshots a cargar (los más recientes). */
+export const SNAPSHOT_FETCH_LIMIT = 500
+
 function mapDocToSnapshot(id: string, data: Record<string, unknown>): PortfolioSnapshot {
   return normalizeSnapshot(id, data)
 }
@@ -33,7 +36,7 @@ export async function savePortfolioSnapshot(
 
 export async function getPortfolioSnapshots(
   ownerId: string,
-  maxResults = 100
+  maxResults = SNAPSHOT_FETCH_LIMIT
 ): Promise<PortfolioSnapshot[]> {
   if (!ownerId || !isFirebaseConfigured) return []
 
@@ -42,13 +45,14 @@ export async function getPortfolioSnapshots(
 
   const { db, collection, query, orderBy, limit, getDocs } = client
   const snapshotsRef = collection(db, 'portfolios', ownerId, 'snapshots')
-  const snapshotsQuery = query(snapshotsRef, orderBy('capturedAt', 'asc'), limit(maxResults))
+  const snapshotsQuery = query(snapshotsRef, orderBy('capturedAt', 'desc'), limit(maxResults))
 
   try {
     const snapshot = await getDocs(snapshotsQuery)
-    return snapshot.docs.map((docSnap) =>
-      mapDocToSnapshot(docSnap.id, docSnap.data() as Record<string, unknown>)
-    )
+    // Se piden los más recientes (desc) y se invierten para mantener el orden cronológico ascendente
+    return snapshot.docs
+      .map((docSnap) => mapDocToSnapshot(docSnap.id, docSnap.data() as Record<string, unknown>))
+      .reverse()
   } catch (error) {
     console.error('No se pudieron cargar los snapshots del portfolio.', error)
     throw new Error('No se pudieron cargar los snapshots.')

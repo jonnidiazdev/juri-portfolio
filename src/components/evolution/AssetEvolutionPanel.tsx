@@ -132,6 +132,8 @@ export default function AssetEvolutionPanel({ snapshots, currency }: AssetEvolut
               tick={{ fill: 'var(--color-subtle)', fontSize: 11, fontFamily: 'var(--font-mono)' }}
               axisLine={{ stroke: 'var(--color-border)' }}
               tickLine={false}
+              interval="preserveStartEnd"
+              minTickGap={32}
             />
             <YAxis
               tickFormatter={(value) => formatCurrency(Number(value), currency)}
@@ -150,7 +152,7 @@ export default function AssetEvolutionPanel({ snapshots, currency }: AssetEvolut
               dataKey="value"
               stroke="#6badc9"
               strokeWidth={2}
-              dot={{ fill: '#6badc9', r: 3 }}
+              dot={chartData.length > 60 ? false : { fill: '#6badc9', r: 3 }}
               activeDot={{ r: 5 }}
               isAnimationActive={false}
             />

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  keepLatestSnapshotPerDay,
   buildPortfolioSnapshot,
   buildSnapshotChartPoints,
   getActiveByTypeSeries,
@@ -451,5 +452,26 @@ describe('getActiveByTypeSeries', () => {
     const active = getActiveByTypeSeries(snapshots, 'ARS')
 
     expect(active.map((series) => series.dataKey)).toEqual(['crypto'])
+  })
+})
+
+describe('keepLatestSnapshotPerDay', () => {
+  const snap = (id: string, capturedAt: string) =>
+    normalizeSnapshot(id, { capturedAt })
+
+  it('conserva solo el más reciente de cada día y mantiene el orden', () => {
+    const result = keepLatestSnapshotPerDay([
+      snap('a', '2026-12-09T13:30:00'),
+      snap('b', '2026-12-18T09:00:00'),
+      snap('c', '2026-12-18T11:21:00'),
+      snap('d', '2026-12-18T10:00:00'),
+    ])
+
+    expect(result.map((s) => s.id)).toEqual(['a', 'c'])
+  })
+
+  it('no descarta snapshots con fecha inválida', () => {
+    const result = keepLatestSnapshotPerDay([snap('x', ''), snap('y', '')])
+    expect(result.map((s) => s.id).sort()).toEqual(['x', 'y'])
   })
 })
